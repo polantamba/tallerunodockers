@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  postgres-db:
+    image: postgres:15-alpine
+    container_name: postgres-db
+    environment:
+      POSTGRES_DB: mediadb
+      POSTGRES_USER: pol
+      POSTGRES_PASSWORD: pol123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - media-network
+
+  spring-backend:
+    build: .
+    container_name: spring-backend
+    ports:
+      - "8081:8080"
+    depends_on:
+      - postgres-db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/mediadb
+    networks:
+      - media-network
+
+volumes:
+  postgres_data:
+
+networks:
+  media-network:
+    driver: bridge
