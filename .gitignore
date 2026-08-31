@@ -1,0 +1,21 @@
+# Variables de entorno con credenciales reales
+.env
+
+# Backend (Maven / Java)
+target/
+*.class
+
+# Frontend (Angular / Node)
+node_modules/
+dist/
+.angular/
+
+# IDEs y sistema
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
